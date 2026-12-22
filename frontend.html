@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Banking Text-to-SQL</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #00000015;
+        }
+
+        h1 {
+            color: #173b68;
+            text-align: center;
+        }
+
+        p {
+            text-align: center;
+            color: #555;
+        }
+
+        input {
+            width: 95%;
+            padding: 13px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #1769aa;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            margin: 5px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #104b7c;
+        }
+
+        pre {
+            background: #f1f4f8;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+
+        #status {
+            margin-top: 20px;
+            color: #173b68;
+        }
+
+        #clarification-options {
+            margin-top: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Intelligent Banking Text-to-SQL System</h1>
+
+    <p>Ask questions about banking data using normal English.</p>
+
+    <input
+        type="text"
+        id="question"
+        placeholder="Example: Show all transactions"
+    >
+
+    <button onclick="askQuestion()">Ask Question</button>
+
+    <h3>System Response</h3>
+
+    <p id="status">Your answer will appear here.</p>
+
+    <div id="clarification-options"></div>
+
+    <h3>Generated SQL</h3>
+    <pre id="sql">Waiting for your question...</pre>
+
+    <h3>Banking Records</h3>
+    <pre id="results">No records available yet.</pre>
+
+</div>
+
+<script>
+
+async function askQuestion() {
+
+    const question = document.getElementById("question").value;
+
+    if (!question.trim()) {
+        alert("Please enter a banking question.");
+        return;
+    }
+
+    const status = document.getElementById("status");
+    const sql = document.getElementById("sql");
+    const results = document.getElementById("results");
+    const optionsContainer =
+        document.getElementById("clarification-options");
+
+    optionsContainer.innerHTML = "";
+
+    async function submitQuestion(choice = null) {
+
+        status.innerText = "Processing...";
+        sql.innerText = "Generating SQL...";
+        results.innerText = "Loading records...";
+        optionsContainer.innerHTML = "";
+
+        try {
+
+            const requestBody = {
+                question: question
+            };
+
+            if (choice !== null) {
+                requestBody.clarification_choice = choice;
+            }
+
+            const response = await fetch("/ask", {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(requestBody)
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                status.innerText =
+                    data.detail || data.message || "Server error.";
+                return;
+            }
+
+            if (data.status === "clarification_required") {
+
+                status.innerText = data.message;
+
+                data.options.forEach((option, index) => {
+
+                    const button = document.createElement("button");
+
+                    button.innerText = option;
+
+                    button.onclick = function () {
+                        submitQuestion(String(index + 1));
+                    };
+
+                    optionsContainer.appendChild(button);
+
+                });
+
+                sql.innerText = "Waiting for your clarification.";
+                results.innerText = "Please select an option above.";
+
+                return;
+            }
+
+            status.innerText =
+                data.message || data.validation || "Completed";
+
+            sql.innerText =
+                data.generated_sql || "No SQL generated.";
+
+            results.innerText = data.results
+                ? JSON.stringify(data.results, null, 2)
+                : "No records returned.";
+
+        } catch (error) {
+
+            status.innerText =
+                "Unable to connect to the backend: " + error.message;
+
+        }
+    }
+
+    await submitQuestion();
+
+}
+
+</script>
+
+</body>
+</html>

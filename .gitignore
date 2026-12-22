@@ -1,0 +1,28 @@
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Private environment variables and API keys
+.env
+.env.*
+
+# Database files
+*.duckdb
+*.db
+
+# Raw datasets
+data/raw/
+
+# Editor settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+# Project backup ZIP
+*.zip
