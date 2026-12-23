@@ -1,0 +1,565 @@
+{
+    "database": "banking.duckdb",
+    "tables": {
+        "accounts": {
+            "columns": {
+                "account_id": {
+                    "data_type": "INTEGER",
+                    "total_rows": 14000,
+                    "non_null_values": 14000,
+                    "distinct_values": 14000,
+                    "sample_values": [
+                        "1",
+                        "2",
+                        "3",
+                        "4",
+                        "5"
+                    ],
+                    "banking_concept": "account_identifier",
+                    "confidence_score": 0.9
+                },
+                "customer_id": {
+                    "data_type": "INTEGER",
+                    "total_rows": 14000,
+                    "non_null_values": 14000,
+                    "distinct_values": 2692,
+                    "sample_values": [
+                        "1",
+                        "6573",
+                        "435",
+                        "1047",
+                        "27"
+                    ],
+                    "banking_concept": "customer_identifier",
+                    "confidence_score": 0.9
+                },
+                "account_type": {
+                    "data_type": "VARCHAR",
+                    "total_rows": 14000,
+                    "non_null_values": 14000,
+                    "distinct_values": 4,
+                    "sample_values": [
+                        "current",
+                        "savings",
+                        "credit_card",
+                        "loan"
+                    ],
+                    "banking_concept": "account_type",
+                    "confidence_score": 0.9
+                },
+                "currency": {
+                    "data_type": "VARCHAR",
+                    "total_rows": 14000,
+                    "non_null_values": 14000,
+                    "distinct_values": 3,
+                    "sample_values": [
+                        "GBP",
+                        "USD",
+                        "EUR"
+                    ],
+                    "banking_concept": "currency",
+                    "confidence_score": 0.9
+                },
+                "opened_on": {
+                    "data_type": "DATE",
+                    "total_rows": 14000,
+                    "non_null_values": 14000,
+                    "distinct_values": 731,
+                    "sample_values": [
+                        "2024-11-28",
+                        "2024-10-03",
+                        "2025-09-11",
+                        "2024-01-27",
+                        "2024-04-18"
+                    ],
+                    "banking_concept": null,
+                    "confidence_score": null
+                },
+                "closed_on": {
+                    "data_type": "DATE",
+                    "total_rows": 14000,
+                    "non_null_values": 1227,
+                    "distinct_values": 707,
+                    "sample_values": [
+                        "2025-05-22",
+                        "2026-06-22",
+                        "2026-02-21",
+                        "2025-10-28",
+                        "2025-11-24"
+                    ],
+                    "banking_concept": null,
+                    "confidence_score": null
+                },
+                "overdraft_limit": {
+                    "data_type": "DECIMAL(12,2)",
+                    "total_rows": 14000,
+                    "non_null_values": 14000,
+                    "distinct_values": 5,
+                    "sample_values": [
+                        "0.00",
+                        "1000.00",
+                        "500.00",
+                        "250.00",
+                        "2000.00"
+                    ],
+                    "banking_concept": null,
+                    "confidence_score": null
+                }
+            }
+        },
+        "branches": {
+            "columns": {
+                "branch_id": {
+                    "data_type": "INTEGER",
+                    "total_rows": 40,
+                    "non_null_values": 40,
+                    "distinct_values": 40,
+                    "sample_values": [
+                        "1",
+                        "2",
+                        "3",
+                        "4",
+                        "5"
+                    ],
+                    "banking_concept": "branch_identifier",
+                    "confidence_score": 0.9
+                },
+                "branch_name": {
+                    "data_type": "VARCHAR",
+                    "total_rows": 40,
+                    "non_null_values": 40,
+                    "distinct_values": 40,
+                    "sample_values": [
+                        "Portland Central",
+                        "Austin Riverside",
+                        "Columbus Northgate",
+                        "Denver Harbour",
+                        "Raleigh Parkway"
+                    ],
+                    "banking_concept": null,
+                    "confidence_score": null
+                },
+                "city": {
+                    "data_type": "VARCHAR",
+                    "total_rows": 40,
+                    "non_null_values": 40,
+                    "distinct_values": 34,
+                    "sample_values": [
+                        "Portland",
+                        "Austin",
+                        "Columbus",
+                        "Denver",
+                        "Raleigh"
+                    ],
+                    "banking_concept": null,
+                    "confidence_score": null
+                },
+                "country": {
+                    "data_type": "VARCHAR",
+                    "total_rows": 40,
+                    "non_null_values": 40,
+                    "distinct_values": 17,
+                    "sample_values": [
+                        "US",
+                        "CA",
+                        "GB",
+                        "IE",
+                        "NZ"
+                    ],
+                    "banking_concept": null,
+                    "confidence_score": null
+                },
+                "opened_on": {
+                    "data_type": "DATE",
+                    "total_rows": 40,
+                    "non_null_values": 40,
+                    "distinct_values": 40,
+                    "sample_values": [
+                        "1990-01-01",
+                        "1991-02-02",
+                        "1992-03-03",
+                        "1993-04-04",
+                        "1994-05-05"
+                    ],
+                    "banking_concept": null,
+                    "confidence_score": null
+                }
+            }
+        },
+        "customers": {
+            "columns": {
+                "customer_id": {
+                    "data_type": "INTEGER",
+                    "total_rows": 9000,
+                    "non_null_values": 9000,
+                    "distinct_values": 9000,
+                    "sample_values": [
+                        "1",
+                        "2",
+                        "3",
+                        "4",
+                        "5"
+                    ],
+                    "banking_concept": "customer_identifier",
+                    "confidence_score": 0.9
+                },
+                "first_name": {
+                    "data_type": "VARCHAR",
+                    "total_rows": 9000,
+                    "non_null_values": 9000,
+                    "distinct_values": 65,
+                    "sample_values": [
+                        "Andres",
+                        "Raj",
+                        "Kwame",
+                        "Claire",
+                        "Sofia"
+                    ],
+                    "banking_concept": "customer_first_name",
+                    "confidence_score": 0.9
+                },
+                "last_name": {
+                    "data_type": "VARCHAR",
+                    "total_rows": 9000,
+                    "non_null_values": 9000,
+                    "distinct_values": 64,
+                    "sample_values": [
+                        "Bauer",
+                        "Quinn",
+                        "Adeyemi",
+                        "Frost",
+                        "Haddad"
+                    ],
+                    "banking_concept": "customer_last_name",
+                    "confidence_score": 0.9
+                },
+                "email": {
+                    "data_type": "VARCHAR",
+                    "total_rows": 9000,
+                    "non_null_values": 9000,
+                    "distinct_values": 9000,
+                    "sample_values": [
+                        "andres.bauer0@example.com",
+                        "raj.quinn1@example.com",
+                        "kwame.adeyemi2@example.com",
+                        "claire.frost3@example.com",
+                        "sofia.haddad4@example.com"
+                    ],
+                    "banking_concept": null,
+                    "confidence_score": null
+                },
+                "city": {
+                    "data_type": "VARCHAR",
+                    "total_rows": 9000,
+                    "non_null_values": 9000,
+                    "distinct_values": 34,
+                    "sample_values": [
+                        "Valencia",
+                        "Adelaide",
+                        "Bergen",
+                        "Columbus",
+                        "Leipzig"
+                    ],
+                    "banking_concept": null,
+                    "confidence_score": null
+                },
+                "country": {
+                    "data_type": "VARCHAR",
+                    "total_rows": 9000,
+                    "non_null_values": 9000,
+                    "distinct_values": 17,
+                    "sample_values": [
+                        "ES",
+                        "AU",
+                        "NO",
+                        "US",
+                        "DE"
+                    ],
+                    "banking_concept": null,
+                    "confidence_score": null
+                },
+                "home_branch_id": {
+                    "data_type": "INTEGER",
+                    "total_rows": 9000,
+                    "non_null_values": 9000,
+                    "distinct_values": 40,
+                    "sample_values": [
+                        "3",
+                        "38",
+                        "22",
+                        "36",
+                        "8"
+                    ],
+                    "banking_concept": null,
+                    "confidence_score": null
+                },
+                "joined_on": {
+                    "data_type": "DATE",
+                    "total_rows": 9000,
+                    "non_null_values": 9000,
+                    "distinct_values": 4685,
+                    "sample_values": [
+                        "2009-01-19",
+                        "2011-04-08",
+                        "2013-12-20",
+                        "2024-12-28",
+                        "2018-12-02"
+                    ],
+                    "banking_concept": null,
+                    "confidence_score": null
+                },
+                "risk_band": {
+                    "data_type": "VARCHAR",
+                    "total_rows": 9000,
+                    "non_null_values": 2521,
+                    "distinct_values": 3,
+                    "sample_values": [
+                        "high",
+                        "low",
+                        "medium"
+                    ],
+                    "banking_concept": "customer_risk_level",
+                    "confidence_score": 0.9
+                }
+            }
+        },
+        "merchants": {
+            "columns": {
+                "merchant_id": {
+                    "data_type": "INTEGER",
+                    "total_rows": 800,
+                    "non_null_values": 800,
+                    "distinct_values": 800,
+                    "sample_values": [
+                        "1",
+                        "2",
+                        "3",
+                        "4",
+                        "5"
+                    ],
+                    "banking_concept": "merchant_identifier",
+                    "confidence_score": 0.9
+                },
+                "merchant_name": {
+                    "data_type": "VARCHAR",
+                    "total_rows": 800,
+                    "non_null_values": 800,
+                    "distinct_values": 800,
+                    "sample_values": [
+                        "Blue Market",
+                        "Green Market",
+                        "Iron Market",
+                        "North Market",
+                        "Silver Market"
+                    ],
+                    "banking_concept": null,
+                    "confidence_score": null
+                },
+                "category": {
+                    "data_type": "VARCHAR",
+                    "total_rows": 800,
+                    "non_null_values": 800,
+                    "distinct_values": 10,
+                    "sample_values": [
+                        "transport",
+                        "clothing",
+                        "entertainment",
+                        "health",
+                        "restaurants"
+                    ],
+                    "banking_concept": null,
+                    "confidence_score": null
+                },
+                "country": {
+                    "data_type": "VARCHAR",
+                    "total_rows": 800,
+                    "non_null_values": 800,
+                    "distinct_values": 17,
+                    "sample_values": [
+                        "CA",
+                        "NZ",
+                        "AU",
+                        "SI",
+                        "GB"
+                    ],
+                    "banking_concept": null,
+                    "confidence_score": null
+                }
+            }
+        },
+        "transactions": {
+            "columns": {
+                "transaction_id": {
+                    "data_type": "INTEGER",
+                    "total_rows": 320000,
+                    "non_null_values": 320000,
+                    "distinct_values": 320000,
+                    "sample_values": [
+                        "1",
+                        "2",
+                        "3",
+                        "4",
+                        "5"
+                    ],
+                    "banking_concept": "transaction_identifier",
+                    "confidence_score": 0.9
+                },
+                "account_id": {
+                    "data_type": "INTEGER",
+                    "total_rows": 320000,
+                    "non_null_values": 320000,
+                    "distinct_values": 13996,
+                    "sample_values": [
+                        "20",
+                        "13277",
+                        "902",
+                        "12417",
+                        "468"
+                    ],
+                    "banking_concept": "account_identifier",
+                    "confidence_score": 0.9
+                },
+                "merchant_id": {
+                    "data_type": "INTEGER",
+                    "total_rows": 320000,
+                    "non_null_values": 195455,
+                    "distinct_values": 800,
+                    "sample_values": [
+                        "280",
+                        "448",
+                        "104",
+                        "358",
+                        "369"
+                    ],
+                    "banking_concept": "merchant_identifier",
+                    "confidence_score": 0.9
+                },
+                "posted_at": {
+                    "data_type": "TIMESTAMP",
+                    "total_rows": 320000,
+                    "non_null_values": 320000,
+                    "distinct_values": 318943,
+                    "sample_values": [
+                        "2024-05-17 23:33:35",
+                        "2025-04-09 14:58:44",
+                        "2024-01-14 08:52:23",
+                        "2025-12-08 20:05:12",
+                        "2025-07-22 16:48:32"
+                    ],
+                    "banking_concept": "transaction_date",
+                    "confidence_score": 0.95
+                },
+                "transaction_type": {
+                    "data_type": "VARCHAR",
+                    "total_rows": 320000,
+                    "non_null_values": 320000,
+                    "distinct_values": 9,
+                    "sample_values": [
+                        "salary",
+                        "refund",
+                        "interest",
+                        "card_payment",
+                        "atm_withdrawal"
+                    ],
+                    "banking_concept": "transaction_type",
+                    "confidence_score": 0.9
+                },
+                "direction": {
+                    "data_type": "VARCHAR",
+                    "total_rows": 320000,
+                    "non_null_values": 320000,
+                    "distinct_values": 2,
+                    "sample_values": [
+                        "credit",
+                        "debit"
+                    ],
+                    "banking_concept": "transaction_direction",
+                    "confidence_score": 0.9
+                },
+                "amount": {
+                    "data_type": "DECIMAL(12,2)",
+                    "total_rows": 320000,
+                    "non_null_values": 320000,
+                    "distinct_values": 26210,
+                    "sample_values": [
+                        "1440.00",
+                        "30.92",
+                        "11.20",
+                        "34.78",
+                        "4.95"
+                    ],
+                    "banking_concept": "transaction_amount",
+                    "confidence_score": 0.95
+                },
+                "channel": {
+                    "data_type": "VARCHAR",
+                    "total_rows": 320000,
+                    "non_null_values": 320000,
+                    "distinct_values": 5,
+                    "sample_values": [
+                        "card",
+                        "mobile",
+                        "online",
+                        "branch",
+                        "atm"
+                    ],
+                    "banking_concept": "transaction_channel",
+                    "confidence_score": 0.9
+                },
+                "description": {
+                    "data_type": "VARCHAR",
+                    "total_rows": 320000,
+                    "non_null_values": 320000,
+                    "distinct_values": 806,
+                    "sample_values": [
+                        "AMBER SUPPLY 2  ",
+                        "TRANSFER IN",
+                        "TRANSFER OUT",
+                        "CEDAR GARAGE 2  ",
+                        "HARBOR MARKET 3  "
+                    ],
+                    "banking_concept": null,
+                    "confidence_score": null
+                }
+            }
+        }
+    },
+    "relationships": [
+        {
+            "source_table": "accounts",
+            "source_column": "customer_id",
+            "target_table": "customers",
+            "target_column": "customer_id",
+            "match_percentage": 100.0,
+            "total_distinct_values": 2692,
+            "matched_values": 2692
+        },
+        {
+            "source_table": "accounts",
+            "source_column": "account_id",
+            "target_table": "transactions",
+            "target_column": "account_id",
+            "match_percentage": 99.97,
+            "total_distinct_values": 14000,
+            "matched_values": 13996
+        },
+        {
+            "source_table": "customers",
+            "source_column": "home_branch_id",
+            "target_table": "branches",
+            "target_column": "branch_id",
+            "match_percentage": 100.0,
+            "total_distinct_values": 40,
+            "matched_values": 40
+        },
+        {
+            "source_table": "merchants",
+            "source_column": "merchant_id",
+            "target_table": "transactions",
+            "target_column": "merchant_id",
+            "match_percentage": 100.0,
+            "total_distinct_values": 800,
+            "matched_values": 800
+        }
+    ]
+}

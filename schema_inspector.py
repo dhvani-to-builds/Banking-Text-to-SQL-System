@@ -177,9 +177,8 @@ def discover_semantic_relationships(schema_info):
 
 
 # --------------------------------------------------
-# 5. MAIN TESTING SECTION
+# 5. VALIDATE RELATIONSHIPS USING ACTUAL DATABASE DATA
 # --------------------------------------------------
-
 
 def validate_relationship_with_data(
     database_path,
@@ -306,6 +305,7 @@ def profile_database(database_path, schema_info):
     finally:
         connection.close()
 
+
 # --------------------------------------------------
 # 7. AUTOMATIC BANKING CONCEPT DETECTION
 # --------------------------------------------------
@@ -323,14 +323,14 @@ def detect_banking_concepts(profiles):
 
         "account_identifier": [
             "account_id",
-         "account_number",
+            "account_number",
             "account_no",
             "acct_id",
             "acct_number",
-         "acct_no",
+            "acct_no",
             "bank_account_id",
-         "bank_account_number",
-         "iban"
+            "bank_account_number",
+            "iban"
         ],
 
         "transaction_identifier": [
@@ -340,31 +340,34 @@ def detect_banking_concepts(profiles):
             "txn_number",
             "transaction_no",
             "txn_no",
-         "payment_id",
+            "payment_id",
             "payment_reference",
             "transfer_id",
-         "reference_number",
+            "reference_number",
             "reference_id"
         ],
+
         "transaction_direction": [
             "direction",
-         "transaction_direction",
+            "transaction_direction",
             "txn_direction",
             "debit_credit",
             "debit_credit_flag",
             "payment_direction",
             "flow_type"
         ],
+
         "transaction_status": [
-         "status",
-         "transaction_status",
+            "status",
+            "transaction_status",
             "txn_status",
             "payment_status",
-         "transfer_status",
+            "transfer_status",
             "processing_status",
             "settlement_status",
             "result_status"
         ],
+
         "transaction_type": [
             "transaction_type",
             "txn_type",
@@ -376,32 +379,35 @@ def detect_banking_concepts(profiles):
         ],
 
         "account_type": [
-         "account_type",
+            "account_type",
             "acct_type",
             "bank_account_type",
             "account_category",
             "account_class",
             "product_type"
         ],
+
         "transaction_channel": [
             "channel",
             "transaction_channel",
             "txn_channel",
-          "payment_channel",
+            "payment_channel",
             "transfer_channel",
             "transaction_method",
             "payment_method",
             "access_channel"
         ],
+
         "interest_rate": [
             "interest_rate",
             "annual_interest_rate",
             "apr",
-         "apy",
+            "apy",
             "loan_interest_rate",
-         "deposit_interest_rate",
-         "rate_of_interest"
+            "deposit_interest_rate",
+            "rate_of_interest"
         ],
+
         "currency": [
             "currency",
             "currency_code",
@@ -411,6 +417,7 @@ def detect_banking_concepts(profiles):
             "transaction_currency",
             "payment_currency"
         ],
+
         "customer_risk_level": [
             "risk_band",
             "risk_level",
@@ -420,6 +427,7 @@ def detect_banking_concepts(profiles):
             "credit_risk",
             "risk_classification"
         ],
+
         "transaction_amount": [
             "amount",
             "txn_amount",
@@ -430,36 +438,37 @@ def detect_banking_concepts(profiles):
             "payment_value",
             "transfer_amount",
             "debit_amount",
-         "credit_amount",
+            "credit_amount",
             "transaction_sum"
         ],
 
         "account_balance": [
             "balance",
-         "current_balance",
-           "available_balance",
+            "current_balance",
+            "available_balance",
             "available_funds",
             "account_balance",
             "ledger_balance",
-         "closing_balance",
-         "opening_balance",
-         "remaining_balance"
+            "closing_balance",
+            "opening_balance",
+            "remaining_balance"
         ],
 
         "transaction_date": [
-         "posted_at",
-         "transaction_date",
+            "posted_at",
+            "transaction_date",
             "txn_date",
             "transaction_timestamp",
             "transaction_time",
-         "posted_date",
+            "posted_date",
             "posting_date",
             "payment_date",
             "transfer_date",
-         "value_date",
-         "created_at",
+            "value_date",
+            "created_at",
             "processed_at"
         ],
+
         "customer_name": [
             "customer_name",
             "client_name",
@@ -472,9 +481,10 @@ def detect_banking_concepts(profiles):
             "borrower_name",
             "depositor_name"
         ],
+
         "customer_first_name": [
             "first_name",
-         "customer_first_name",
+            "customer_first_name",
             "client_first_name",
             "given_name",
             "forename"
@@ -509,8 +519,8 @@ def detect_banking_concepts(profiles):
         ]
     }
 
-    detected_concepts = {}
     data_type_patterns = {
+
         "transaction_amount": [
             "DECIMAL",
             "NUMERIC",
@@ -524,7 +534,9 @@ def detect_banking_concepts(profiles):
             "TIMESTAMP"
         ]
     }
-    
+
+    detected_concepts = {}
+
     for table_name, columns in profiles.items():
 
         for column_name, details in columns.items():
@@ -532,44 +544,61 @@ def detect_banking_concepts(profiles):
             normalized_name = column_name.lower().strip()
             actual_data_type = details["data_type"].upper()
 
-            type_based_candidates = []
+            matched_concept = None
+            detection_method = None
 
-            for concept, possible_types in data_type_patterns.items():
+            # First, check column-name evidence.
+
+            for concept, possible_names in concept_patterns.items():
+
+                if normalized_name in possible_names:
+
+                    matched_concept = concept
+                    detection_method = "column_name"
+                    break
+
+            # Skip columns without a recognized concept.
+
+            if matched_concept is None:
+                continue
+
+            # Calculate heuristic confidence score.
+
+            confidence_score = 0.90
+
+            if matched_concept in data_type_patterns:
+
+                possible_types = data_type_patterns[matched_concept]
 
                 if any(
                     actual_data_type.startswith(data_type)
                     for data_type in possible_types
                 ):
-                    type_based_candidates.append(concept)
 
-            matched_concept = None
-            detection_method = None
+                    confidence_score = 0.95
 
-            # First, check column-name evidence.
-            for concept, possible_names in concept_patterns.items():
+                else:
+                    confidence_score = 0.65
 
-                if normalized_name in possible_names:
-                    matched_concept = concept
-                    detection_method = "column_name"
-                    break
+            detected_concepts.setdefault(
+                table_name, {}
+            )[column_name] = {
 
-            # Use data type only as additional evidence,
-            # not as the sole reason to classify a column.
-            if matched_concept is not None:
+                "concept": matched_concept,
+                "detection_method": detection_method,
+                "confidence_score": confidence_score,
+                "data_type": details["data_type"],
+                "sample_values": details["sample_values"]
+            }
 
-                detected_concepts.setdefault(
-                    table_name, {}
-                )[column_name] = {
-                    "concept": matched_concept,
-                    "detection_method": detection_method,
-                    "data_type": details["data_type"],
-                    "sample_values": details["sample_values"]
-                }
     return detected_concepts
 
 
+# --------------------------------------------------
+# 8. MAIN TESTING SECTION
+# --------------------------------------------------
+
 if __name__ == "__main__":
-    
 
     project_folder = Path(__file__).resolve().parent
 
@@ -580,11 +609,12 @@ if __name__ == "__main__":
     print("AUTOMATIC DATABASE SCHEMA INSPECTION")
     print("------------------------------------")
 
-   
     # Discover database schema
+
     schema = inspect_database(database_path)
 
     # Display tables and columns
+
     for table_name, columns in schema.items():
 
         print(f"\nTable: {table_name}")
@@ -597,6 +627,7 @@ if __name__ == "__main__":
             )
 
     # Inspect actual foreign keys
+
     foreign_keys = inspect_foreign_key_constraints(database_path)
 
     print("\nACTUAL FOREIGN KEY CONSTRAINTS")
@@ -611,6 +642,7 @@ if __name__ == "__main__":
         print("No foreign-key constraints found.")
 
     # Discover matching column relationships
+
     relationships = discover_relationships(schema)
 
     print("\nDISCOVERED POTENTIAL RELATIONSHIPS")
@@ -625,6 +657,7 @@ if __name__ == "__main__":
         )
 
     # Discover semantic relationships
+
     semantic_relationships = discover_semantic_relationships(schema)
 
     print("\nDISCOVERED SEMANTIC RELATIONSHIPS")
@@ -639,6 +672,7 @@ if __name__ == "__main__":
         )
 
     # Validate relationships using actual database data
+
     print("\nDATA-BASED RELATIONSHIP VALIDATION")
     print("---------------------------------")
 
@@ -698,5 +732,7 @@ if __name__ == "__main__":
 
             print(f"\n  Column: {column_name}")
             print(f"  Detected concept: {details['concept']}")
+            print(f"  Detection method: {details['detection_method']}")
+            print(f"  Confidence score: {details['confidence_score']}")
             print(f"  Data type: {details['data_type']}")
             print(f"  Sample values: {details['sample_values']}")
